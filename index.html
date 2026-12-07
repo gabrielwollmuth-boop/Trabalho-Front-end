@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>METALÚRGICA DIGITAL — IHM v2.4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body class="tech-mode min-h-screen flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <header class="bg-[#0b132b] text-white shadow-md">
+    <div class="max-w-[1400px] mx-auto px-4 lg:px-6 pt-3 pb-2">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center shadow-inner">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-extrabold tracking-tight text-base sm:text-lg">METALÚRGICA DIGITAL</h1>
+              <span class="font-mono-code text-xs text-blue-400 font-semibold">IHM v2.4</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950 text-emerald-400 border border-emerald-700/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                IoT Online
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Planta Industrial • Células Robotizadas & Estamparia</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div class="bg-[#16203c] p-1 rounded-lg flex items-center border border-slate-700/70">
+            <button id="btnModeTech" data-mode="tech" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[#f59e0b] text-slate-950 shadow transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              Modo Técnico (Tablet)
+            </button>
+            <button id="btnModeEng" data-mode="eng" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+              Modo Engenheiro (Gestão)
+            </button>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg bg-[#16203c] border border-slate-700/70 font-mono-code text-xs text-slate-300">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Turno 02 • <span id="clockDisplay">20:44</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abas de Navegação -->
+      <nav class="flex items-center gap-2 pt-2.5 overflow-x-auto">
+        <button data-tab="1" id="tab-btn-1" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow whitespace-nowrap transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          1. Monitoramento & Alertas
+          <span id="badgeAlerts" class="ml-1 px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-red-600 text-white">4</span>
+        </button>
+
+        <button data-tab="2" id="tab-btn-2" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          2. Detalhe do Robô / Ativo
+        </button>
+
+        <button data-tab="3" id="tab-btn-3" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          3. Ordem de Serviço (OS)
+          <span id="badgeOS" class="ml-1 px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-blue-500 text-white">1</span>
+        </button>
+
+        <button data-tab="4" id="tab-btn-4" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          4. Comunicados & Decisões
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="max-w-[1400px] w-full mx-auto px-4 lg:px-6 py-5 flex-1">
+
+    <!-- BANNER DE CONTEXTO -->
+    <div id="visionBanner" class="bg-white border border-slate-200 rounded-xl p-3.5 mb-6 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div id="visionIconBox" class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div>
+          <h2 id="visionTitle" class="text-sm font-bold text-slate-900">Visão: Técnico de Manutenção (Tablet Chão de Fábrica)</h2>
+          <p id="visionDesc" class="text-xs text-slate-500">Controles ampliados para toque (touch-friendly), alertas críticos em destaque e acesso direto à Ordem de Serviço.</p>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-600">
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Dados Restritos da Planta
+      </div>
+    </div>
+
+    <!-- ABA 1: MONITORAMENTO & ALERTAS -->
+    <section id="tab-1" class="tab-content space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-bold text-slate-900">Monitoramento da Linha de Produção</h2>
+        <span class="text-xs text-slate-500">Telemetria atualizada via sensores IoT (Simulação Client-Side)</span>
+      </div>
+
+      <!-- Alerta Crítico Topo -->
+      <div class="bg-red-50/90 border border-red-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0 font-bold text-lg shadow">!</div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider">AÇÃO IMEDIATA NECESSÁRIA</span>
+              <span class="text-xs font-bold text-red-700">2 equipamento(s) em falha crítica</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900">Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</p>
+            <p class="text-xs text-red-700 mt-0.5">Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button data-inspect="R-01" class="touch-target px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-sm transition">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Inspecionar Robô
+          </button>
+          <button data-open-os="R-01" class="touch-target px-4 py-2 rounded-lg bg-[#b91c1c] hover:bg-red-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            Abrir OS Urgente
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards KPI -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <span>OEE GLOBAL DA PLANTA</span>
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-slate-900">78.4%</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Meta: 85%</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">Eficiência Global dos Equipamentos no turno</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <span>ATIVOS EM OPERAÇÃO (OK)</span>
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-emerald-600">2</span>
+            <span class="text-xs text-slate-500">de 6 ativos</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">Parâmetros nominais de corrente e vibração</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <span>ALERTA PREDITIVO (ATENÇÃO)</span>
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-amber-600">2</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">Monitorar</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">Desvio de temperatura ou ciclo próximo à revisão</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <span>PARADA / FALHA CRÍTICA</span>
+            <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-red-600">2</span>
+            <span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[11px] font-semibold">Crítico</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">Equipamentos bloqueados aguardando OS</p>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">BUSCAR ATIVO / CÓDIGO IOT</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="searchInput" type="text" placeholder="Ex: R-01, KUKA, Solda, Prensa..." class="touch-target w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <div class="md:col-span-4">
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">SETOR DA PLANTA</label>
+            <select id="sectorFilter" class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">Todos os Setores (4)</option>
+              <option value="Solda Ponto">Solda Ponto</option>
+              <option value="Solda MIG">Solda MIG</option>
+              <option value="Estamparia">Estamparia</option>
+              <option value="Pintura">Pintura</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <button id="btnResetFilters" class="touch-target w-full px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>
+              Limpar Filtros
+            </button>
+          </div>
+        </div>
+
+        <div id="statusFilterGroup" class="flex items-center gap-2 flex-wrap pt-1">
+          <span class="text-[11px] font-bold text-slate-500 uppercase mr-1">ESTADO:</span>
+          <button data-status="ALL" class="status-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">Todos</button>
+          <button data-status="OK" class="status-filter-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-200 text-emerald-700 hover:bg-emerald-50">● Ok (Normal)</button>
+          <button data-status="ATENCAO" class="status-filter-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-200 text-amber-700 hover:bg-amber-50">● Atenção</button>
+          <button data-status="FALHA" class="status-filter-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-200 text-red-700 hover:bg-red-50">● Falha Crítica</button>
+        </div>
+      </div>
+
+      <!-- Grid de Equipamentos -->
+      <div id="assetsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ABA 2: DETALHE DO ROBÔ / ATIVO -->
+    <section id="tab-2" class="tab-content hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <button data-tab="1" class="touch-target px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5">
+          ← Voltar ao Monitoramento
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <label class="text-[11px] font-bold text-slate-500 uppercase">TROCAR ATIVO:</label>
+          <select id="assetDetailSelect" class="touch-target px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+        </div>
+      </div>
+
+      <div id="assetDetailContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- ABA 3: ORDEM DE SERVIÇO (OS) -->
+    <section id="tab-3" class="tab-content hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Abertura e Gestão de Ordem de Serviço (OS)</h2>
+        <p class="text-xs text-slate-500">Registre ocorrências de manutenção corretiva ou preditiva com validação de dados e salvamento de rascunho local.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+              Nova Ordem de Serviço
+            </h3>
+            <span class="text-[11px] text-slate-400">* Campos obrigatórios</span>
+          </div>
+
+          <form id="osForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Equipamento / Robô Alvo <span class="text-red-500">*</span></label>
+              <select id="osAsset" required class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="">Selecione o equipamento...</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nível de Prioridade <span class="text-red-500">*</span></label>
+                <select id="osPriority" required class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  <option value="">Selecione a prioridade...</option>
+                  <option value="Critica">Crítica (Linha Parada)</option>
+                  <option value="Alta">Alta (Risco de Parada)</option>
+                  <option value="Media">Média (Preventiva / Ajuste)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nome / Matrícula do Solicitante <span class="text-red-500">*</span></label>
+                <input id="osRequester" type="text" required placeholder="Ex: Carlos Silva (Mat. 4092)" class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">E-mail Corporativo <span class="text-red-500">*</span></label>
+                <input id="osEmail" type="email" required value="tecnico@metalurgica.com.br" class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Telefone / Celular de Turno <span class="text-red-500">*</span></label>
+                <input id="osPhone" type="text" required value="(49) 99988-7766" class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Diagnóstico Inicial / Sintoma Observado <span class="text-red-500">*</span></label>
+              <textarea id="osDescription" rows="3" minlength="15" required placeholder="Descreva o código de alarme na IHM, ruído anormal, temperatura medida ou peça danificada (mínimo 15 caracteres)..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2">
+              <button type="button" id="btnSaveDraft" class="sm:col-span-4 touch-target px-3 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center justify-center gap-1.5">
+                💾 Salvar Rascunho Local
+              </button>
+              <button type="button" id="btnClearOS" class="sm:col-span-3 touch-target px-3 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center justify-center gap-1.5">
+                🗑️ Limpar
+              </button>
+              <button type="submit" class="sm:col-span-5 touch-target px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow">
+                ➤ Emitir Ordem de Serviço
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-900">Ordens de Serviço Ativas</h3>
+            <span id="osActiveCount" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">1 ativa(s)</span>
+          </div>
+          <div id="osListContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: COMUNICADOS & DECISÕES -->
+    <section id="tab-4" class="tab-content hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Mural de Comunicados & Decisões Operacionais</h2>
+        <p class="text-xs text-slate-500">Canal oficial entre Engenharia de Produção e Equipe de Manutenção do chão de fábrica.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 pb-3 mb-4 border-b border-slate-100 flex items-center gap-2">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Registrar Decisão / Comunicado
+          </h3>
+
+          <form id="boardForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Título da Diretriz <span class="text-red-500">*</span></label>
+              <input id="noticeTitle" type="text" required placeholder="Ex: Redirecionamento de lote para Célula R-02" class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Categoria</label>
+                <select id="noticeCategory" class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  <option value="Decisão de Engenharia">Decisão de Engenharia</option>
+                  <option value="Segurança / NR-12">Segurança / NR-12</option>
+                  <option value="Manutenção Programada">Manutenção Programada</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Responsável <span class="text-red-500">*</span></label>
+                <input id="noticeAuthor" type="text" required placeholder="Eng. Rodrigo M." class="touch-target w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Instrução Operacional <span class="text-red-500">*</span></label>
+              <textarea id="noticeBody" rows="4" required placeholder="Detalhe o procedimento para os operadores e técnicos de manutenção..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="touch-target w-full py-3 rounded-lg bg-[#0b132b] hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow transition">
+              <span>📡</span> Publicar no Mural da Planta
+            </button>
+          </form>
+        </div>
+
+        <div id="noticesList" class="lg:col-span-7 space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold hidden z-50 border border-slate-700"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
